@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIVID – Moda que te define</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #FF3F8E;
+    --morado: #7B2FFF;
+    --naranja: #FF6B35;
+    --cyan: #00C9CC;
+    --amarillo: #FFD700;
+    --verde: #00E676;
+    --negro: #0D0D0D;
+    --blanco: #FAFAFA;
+    --gris: #F2F2F5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--negro);
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR ── */
+  .cursor { width: 18px; height: 18px; background: var(--rosa); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform .2s, background .2s; mix-blend-mode: multiply; }
+  .cursor-ring { width: 40px; height: 40px; border: 2px solid var(--morado); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: all .15s ease-out; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(250,250,250,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid rgba(123,47,255,.15);
+    animation: slideDown .6s ease;
+  }
+  @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    background: linear-gradient(90deg, var(--rosa), var(--morado), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--negro); font-weight: 500; font-size: .95rem;
+    position: relative; padding-bottom: 4px;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+    background: var(--rosa); transition: width .3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-icons { display: flex; gap: 20px; align-items: center; }
+  .nav-icons span { font-size: 1.3rem; cursor: pointer; transition: transform .2s; }
+  .nav-icons span:hover { transform: scale(1.3); }
+  .cart-badge {
+    background: var(--rosa); color: white; font-size: .65rem; font-weight: 700;
+    border-radius: 50%; width: 18px; height: 18px; display: inline-flex;
+    align-items: center; justify-content: center; margin-left: -8px; margin-top: -14px;
+    vertical-align: top;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 60px;
+    position: relative;
+    overflow: hidden;
+    background: var(--negro);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(circle at 70% 50%, #3d1a6e 0%, #0D0D0D 60%);
+  }
+
+  /* Orbs animados */
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55;
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb1 { width: 450px; height: 450px; background: var(--morado); top: -100px; right: 100px; animation-delay: 0s; }
+  .orb2 { width: 300px; height: 300px; background: var(--rosa); bottom: 50px; right: 350px; animation-delay: -3s; }
+  .orb3 { width: 200px; height: 200px; background: var(--cyan); top: 200px; right: 50px; animation-delay: -5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 600px; }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--rosa), var(--morado));
+    color: white; font-size: .8rem; font-weight: 600; letter-spacing: 2px;
+    padding: 8px 20px; border-radius: 100px; margin-bottom: 28px;
+    animation: fadeUp .8s ease .2s both;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: white; margin-bottom: 24px;
+    animation: fadeUp .8s ease .4s both;
+  }
+  .hero-title span {
+    background: linear-gradient(90deg, var(--rosa), var(--amarillo));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .hero-desc {
+    color: rgba(255,255,255,.7); font-size: 1.1rem; line-height: 1.7;
+    margin-bottom: 40px;
+    animation: fadeUp .8s ease .6s both;
+  }
+
+  .hero-btns { display: flex; gap: 16px; animation: fadeUp .8s ease .8s both; }
+
+  .btn-primary {
+    padding: 16px 36px; border-radius: 100px;
+    background: linear-gradient(135deg, var(--rosa), var(--morado));
+    color: white; font-weight: 600; font-size: 1rem;
+    border: none; cursor: pointer;
+    box-shadow: 0 8px 30px rgba(255,63,142,.4);
+    transition: transform .2s, box-shadow .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,63,142,.5); }
+
+  .btn-secondary {
+    padding: 15px 36px; border-radius: 100px;
+    background: transparent;
+    color: white; font-weight: 600; font-size: 1rem;
+    border: 2px solid rgba(255,255,255,.3); cursor: pointer;
+    transition: border-color .2s, background .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: white; background: rgba(255,255,255,.1); }
+
+  .hero-stats {
+    position: absolute; bottom: 60px; right: 60px; z-index: 1;
+    display: flex; gap: 40px;
+    animation: fadeUp .8s ease 1s both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: white; }
+  .stat-label { font-size: .8rem; color: rgba(255,255,255,.5); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* Hero imagen placeholder */
+  .hero-visual {
+    position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+    z-index: 1;
+    animation: fadeUp .8s ease .5s both;
+  }
+  .model-card {
+    width: 320px; height: 460px; border-radius: 24px;
+    background: linear-gradient(160deg, #7B2FFF 0%, #FF3F8E 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(123,47,255,.5);
+  }
+  .model-card-emoji { font-size: 8rem; filter: drop-shadow(0 10px 20px rgba(0,0,0,.3)); }
+  .model-card-tag {
+    position: absolute; bottom: 20px; left: 20px; right: 20px;
+    background: rgba(255,255,255,.15); backdrop-filter: blur(10px);
+    border-radius: 12px; padding: 14px 18px;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  .model-card-tag h4 { color: white; font-weight: 600; font-size: 1rem; }
+  .model-card-tag p { color: rgba(255,255,255,.7); font-size: .85rem; }
+  .model-card-tag .price { color: var(--amarillo); font-weight: 700; font-size: 1.1rem; }
+
+  /* Floating badges en hero */
+  .float-badge {
+    position: absolute; background: white; border-radius: 12px;
+    padding: 10px 16px; font-size: .8rem; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    display: flex; align-items: center; gap: 8px;
+    animation: floatBadge 4s ease-in-out infinite;
+  }
+  .float-badge.b1 { top: 80px; right: 20px; animation-delay: 0s; }
+  .float-badge.b2 { top: 200px; left: -30px; animation-delay: -2s; }
+
+  @keyframes floatBadge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: linear-gradient(90deg, var(--rosa), var(--morado), var(--cyan), var(--naranja), var(--rosa));
+    padding: 14px 0; overflow: hidden; white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-inner span {
+    color: white; font-weight: 700; font-size: .9rem; letter-spacing: 2px;
+    text-transform: uppercase; padding: 0 30px;
+  }
+  .marquee-inner span::before { content: '★  '; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── CATEGORÍAS ── */
+  .section { padding: 100px 60px; }
+  .section-header { margin-bottom: 60px; }
+  .section-tag { color: var(--rosa); font-size: .85rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1.2; }
+  .section-title span { color: var(--morado); }
+
+  .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  .cat-card {
+    border-radius: 20px; overflow: hidden;
+    aspect-ratio: 3/4;
+    position: relative; cursor: pointer;
+    transition: transform .3s;
+  }
+  .cat-card:hover { transform: scale(1.03); }
+  .cat-card:hover .cat-overlay { opacity: 1; }
+  .cat-card:hover .cat-emoji { transform: scale(1.2); }
+
+  .cat-bg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 6rem; }
+  .cat-c1 { background: linear-gradient(145deg, #FFE4EC, #FFB3CB); }
+  .cat-c2 { background: linear-gradient(145deg, #E8DEFF, #C8AAFF); }
+  .cat-c3 { background: linear-gradient(145deg, #D0F7FF, #80DFFF); }
+  .cat-c4 { background: linear-gradient(145deg, #FFF3CC, #FFD966); }
+
+  .cat-emoji { transition: transform .3s; display: block; }
+
+  .cat-overlay {
+    position: absolute; inset: 0;
+    background: rgba(13,13,13,.5);
+    opacity: 0; transition: opacity .3s;
+    display: flex; align-items: flex-end; padding: 24px;
+  }
+  .cat-label { color: white; }
+  .cat-label h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; }
+  .cat-label p { font-size: .85rem; color: rgba(255,255,255,.7); }
+  .cat-label .cat-count { color: var(--amarillo); font-weight: 600; font-size: .8rem; margin-top: 4px; }
+
+  /* ── PRODUCTOS DESTACADOS ── */
+  .products-section { background: var(--gris); padding: 100px 60px; }
+
+  .filter-bar { display: flex; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 10px 24px; border-radius: 100px; font-size: .9rem; font-weight: 500;
+    cursor: pointer; transition: all .2s;
+    border: 2px solid transparent;
+    background: white; color: var(--negro);
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--morado); color: white;
+  }
+
+  .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+  .product-card {
+    background: white; border-radius: 20px; overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,.12); }
+  .product-card:hover .product-actions { opacity: 1; transform: translateY(0); }
+
+  .product-img {
+    aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative; overflow: hidden;
+  }
+  .product-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.3), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  .product-card:hover .product-img::after { opacity: 1; }
+
+  .p-bg1 { background: linear-gradient(135deg, #FFE8F0, #FFC8DC); }
+  .p-bg2 { background: linear-gradient(135deg, #EDE8FF, #D4C8FF); }
+  .p-bg3 { background: linear-gradient(135deg, #E8F8FF, #C8EEFF); }
+  .p-bg4 { background: linear-gradient(135deg, #FFF8E0, #FFE994); }
+  .p-bg5 { background: linear-gradient(135deg, #E8FFE8, #AAFFAA); }
+  .p-bg6 { background: linear-gradient(135deg, #FFE8FF, #FFB3FF); }
+  .p-bg7 { background: linear-gradient(135deg, #FFF0E8, #FFD0B0); }
+  .p-bg8 { background: linear-gradient(135deg, #E8FCFF, #B0F0FF); }
+
+  .product-badge {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    padding: 5px 12px; border-radius: 100px;
+    font-size: .75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .badge-nuevo { background: var(--verde); color: #004d00; }
+  .badge-oferta { background: var(--rosa); color: white; }
+  .badge-trending { background: var(--morado); color: white; }
+  .badge-hot { background: var(--naranja); color: white; }
+
+  .product-actions {
+    position: absolute; bottom: 14px; right: 14px; z-index: 2;
+    display: flex; flex-direction: column; gap: 8px;
+    opacity: 0; transform: translateY(10px); transition: all .3s;
+  }
+  .action-btn {
+    width: 40px; height: 40px; border-radius: 50%; border: none;
+    background: white; font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    transition: transform .2s, background .2s;
+  }
+  .action-btn:hover { transform: scale(1.15); background: var(--rosa); }
+
+  .product-info { padding: 18px 20px 20px; }
+  .product-brand { font-size: .75rem; font-weight: 600; color: var(--morado); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .product-name { font-weight: 600; font-size: 1rem; margin-bottom: 8px; line-height: 1.3; }
+  .product-sizes { display: flex; gap: 6px; margin-bottom: 12px; }
+  .size { font-size: .7rem; font-weight: 600; border: 1px solid #ddd; padding: 3px 7px; border-radius: 4px; color: #666; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; }
+  .product-price-block { display: flex; flex-direction: column; }
+  .price-original { font-size: .8rem; color: #aaa; text-decoration: line-through; }
+  .price-sale { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--rosa); }
+  .add-cart-btn {
+    background: var(--negro); color: white; border: none;
+    padding: 9px 18px; border-radius: 100px; font-size: .85rem; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+  }
+  .add-cart-btn:hover { background: var(--morado); transform: scale(1.05); }
+
+  /* ── PROMO BANNER ── */
+  .promo-banner {
+    margin: 0 60px 100px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, var(--morado), var(--rosa) 60%, var(--naranja));
+    padding: 70px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    overflow: hidden; position: relative;
+  }
+  .promo-banner::before {
+    content: ''; position: absolute;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    top: -150px; right: -100px;
+  }
+  .promo-banner::after {
+    content: ''; position: absolute;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: rgba(255,255,255,.06);
+    bottom: -120px; left: 300px;
+  }
+  .promo-content { position: relative; z-index: 1; }
+  .promo-tag { color: var(--amarillo); font-size: .85rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+  .promo-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 900; color: white; line-height: 1.1; margin-bottom: 20px; }
+  .promo-desc { color: rgba(255,255,255,.8); font-size: 1.05rem; margin-bottom: 32px; }
+  .promo-visual { position: relative; z-index: 1; font-size: 10rem; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-20px) rotate(5deg)} }
+
+  /* ── COLORES / LOOKBOOK ── */
+  .lookbook { padding: 100px 60px; }
+  .color-swatches { display: flex; gap: 12px; margin-bottom: 50px; }
+  .swatch {
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    border: 3px solid transparent; transition: transform .2s, border-color .2s;
+  }
+  .swatch:hover, .swatch.active { transform: scale(1.2); border-color: var(--negro); }
+  .swatch.s1 { background: #FF3F8E; } .swatch.s2 { background: #7B2FFF; } .swatch.s3 { background: #00C9CC; }
+  .swatch.s4 { background: #FF6B35; } .swatch.s5 { background: #FFD700; } .swatch.s6 { background: #00E676; }
+  .swatch.s7 { background: #0D0D0D; } .swatch.s8 { background: #FF69B4; }
+
+  .lookbook-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: repeat(2, 300px);
+    gap: 16px;
+  }
+  .look-item {
+    border-radius: 20px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative; cursor: pointer;
+    transition: transform .3s;
+  }
+  .look-item:hover { transform: scale(1.02); }
+  .look-item.big { grid-row: 1 / 3; font-size: 9rem; }
+  .look-1 { background: linear-gradient(135deg, #1a0533, #4a1a88); }
+  .look-2 { background: linear-gradient(135deg, #1a3344, #2a7aaa); }
+  .look-3 { background: linear-gradient(135deg, #330a1a, #991a55); }
+  .look-4 { background: linear-gradient(135deg, #1a3300, #3d7a00); }
+  .look-5 { background: linear-gradient(135deg, #332200, #996600); }
+  .look-tag {
+    position: absolute; bottom: 16px; left: 16px; right: 16px;
+    background: rgba(255,255,255,.15); backdrop-filter: blur(8px);
+    padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2);
+    color: white; font-size: .85rem; font-weight: 500;
+  }
+  .look-tag strong { display: block; font-size: 1rem; }
+
+  /* ── TESTIMONIOS ── */
+  .testimonials { background: var(--negro); padding: 100px 60px; }
+  .testimonials .section-title { color: white; }
+  .testimonials .section-tag { color: var(--cyan); }
+
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
+  .review-card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 20px; padding: 28px;
+    transition: transform .3s, background .3s;
+  }
+  .review-card:hover { transform: translateY(-6px); background: rgba(255,255,255,.1); }
+  .review-stars { color: var(--amarillo); font-size: 1.1rem; margin-bottom: 16px; letter-spacing: 3px; }
+  .review-text { color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 20px; font-size: .95rem; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .av1 { background: linear-gradient(135deg, var(--rosa), var(--morado)); }
+  .av2 { background: linear-gradient(135deg, var(--cyan), var(--morado)); }
+  .av3 { background: linear-gradient(135deg, var(--naranja), var(--amarillo)); }
+  .review-name { color: white; font-weight: 600; font-size: .95rem; }
+  .review-meta { color: rgba(255,255,255,.4); font-size: .8rem; }
+
+  /* ── NEWSLETTER ── */
+  .newsletter { padding: 100px 60px; text-align: center; }
+  .newsletter-inner {
+    max-width: 600px; margin: 0 auto;
+  }
+  .newsletter-emoji { font-size: 3.5rem; margin-bottom: 20px; animation: spin 4s linear infinite; }
+  @keyframes spin { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
+  .newsletter h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; margin-bottom: 16px; }
+  .newsletter p { color: #666; font-size: 1.05rem; margin-bottom: 36px; }
+  .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
+  .newsletter-input {
+    flex: 1; padding: 15px 24px; border: 2px solid #e0e0e0;
+    border-radius: 100px; font-size: .95rem; font-family: 'DM Sans', sans-serif;
+    outline: none; transition: border-color .2s;
+  }
+  .newsletter-input:focus { border-color: var(--morado); }
+  .newsletter-btn {
+    padding: 15px 28px; border-radius: 100px;
+    background: linear-gradient(135deg, var(--rosa), var(--morado));
+    color: white; border: none; font-weight: 700; font-size: .95rem;
+    cursor: pointer; transition: transform .2s, box-shadow .2s;
+    white-space: nowrap;
+  }
+  .newsletter-btn:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(255,63,142,.4); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--negro); color: white; padding: 60px 60px 30px; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+  .footer-brand .logo { font-size: 1.8rem; }
+  .footer-brand p { color: rgba(255,255,255,.5); font-size: .9rem; line-height: 1.7; margin-top: 16px; max-width: 260px; }
+  .footer-social { display: flex; gap: 12px; margin-top: 24px; }
+  .social-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,.1); display: flex; align-items: center;
+    justify-content: center; font-size: 1rem; cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .social-btn:hover { background: var(--rosa); transform: scale(1.15); }
+  .footer-col h4 { font-weight: 700; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .9rem; transition: color .2s; }
+  .footer-col a:hover { color: var(--rosa); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.1); padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: rgba(255,255,255,.4); font-size: .85rem;
+  }
+  .payment-icons { display: flex; gap: 10px; font-size: 1.2rem; }
+
+  /* ── CART POPUP ── */
+  .cart-popup {
+    position: fixed; bottom: 30px; right: 30px;
+    background: white; border-radius: 20px;
+    padding: 16px 20px; box-shadow: 0 20px 50px rgba(0,0,0,.15);
+    display: flex; align-items: center; gap: 12px;
+    z-index: 2000; transform: translateX(200%);
+    transition: transform .4s cubic-bezier(.175,.885,.32,1.275);
+    border: 2px solid var(--rosa);
+    max-width: 280px;
+  }
+  .cart-popup.show { transform: translateX(0); }
+  .cart-popup-icon { font-size: 2rem; }
+  .cart-popup-text strong { display: block; font-weight: 700; font-size: .95rem; }
+  .cart-popup-text span { font-size: .8rem; color: #888; }
+
+  /* ── ANIMACIONES SCROLL ── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 16px 30px; }
+    .section, .lookbook, .testimonials, .newsletter, footer { padding-left: 30px; padding-right: 30px; }
+    .products-section { padding-left: 30px; padding-right: 30px; }
+    .hero { padding: 120px 30px 100px; }
+    .hero-visual { display: none; }
+    .hero-stats { right: 30px; }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .lookbook-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .look-item.big { grid-row: auto; font-size: 5rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .promo-banner { margin: 0 30px 80px; padding: 50px 40px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .categories-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .lookbook-grid { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .newsletter-form { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- CART POPUP -->
+<div class="cart-popup" id="cartPopup">
+  <div class="cart-popup-icon">🛍️</div>
+  <div class="cart-popup-text">
+    <strong>¡Agregado al carrito!</strong>
+    <span>Artículo guardado exitosamente</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">VIVID</div>
+  <ul class="nav-links">
+    <li><a href="#categorias">Colecciones</a></li>
+    <li><a href="#productos">Tienda</a></li>
+    <li><a href="#lookbook">Lookbook</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+  </ul>
+  <div class="nav-icons">
+    <span title="Buscar">🔍</span>
+    <span title="Favoritos">🤍</span>
+    <span title="Carrito" id="cartIcon">🛒</span><span class="cart-badge" id="cartCount">0</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✨ Nueva Colección 2025</div>
+    <h1 class="hero-title">
+      Moda que<br><span>te define</span><br>a ti
+    </h1>
+    <p class="hero-desc">Descubre piezas únicas que expresan tu personalidad. Calidad premium, precios accesibles, estilos que duran.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Explorar Colección</a>
+      <a href="#lookbook" class="btn-secondary">Ver Lookbook</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="model-card">
+      <span class="model-card-emoji">👗</span>
+      <div class="float-badge b1">⭐ 4.9/5 rating</div>
+      <div class="float-badge b2">🔥 +2k vendidos</div>
+      <div class="model-card-tag">
+        <h4>Vestido Boho Glam</h4>
+        <p>Colección Primavera</p>
+        <div class="price">$349 MXN</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">8K+</div>
+      <div class="stat-label">Clientes</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Estilos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Satisfacción</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>Envío gratis en pedidos +$499</span>
+    <span>Nueva colección disponible</span>
+    <span>Hasta 50% de descuento</span>
+    <span>Devoluciones sin costo</span>
+    <span>Pago en 3 meses sin intereses</span>
+    <span>Envío gratis en pedidos +$499</span>
+    <span>Nueva colección disponible</span>
+    <span>Hasta 50% de descuento</span>
+    <span>Devoluciones sin costo</span>
+    <span>Pago en 3 meses sin intereses</span>
+  </div>
+</div>
+
+<!-- CATEGORÍAS -->
+<section class="section" id="categorias">
+  <div class="section-header reveal">
+    <div class="section-tag">Explora por categoría</div>
+    <h2 class="section-title">Todo lo que<br><span>necesitas</span></h2>
+  </div>
+  <div class="categories-grid reveal">
+    <div class="cat-card">
+      <div class="cat-bg cat-c1"><span class="cat-emoji">👗</span></div>
+      <div class="cat-overlay">
+        <div class="cat-label">
+          <h3>Vestidos</h3>
+          <p>Para cada ocasión</p>
+          <div class="cat-count">▶ 48 piezas</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg cat-c2"><span class="cat-emoji">👕</span></div>
+      <div class="cat-overlay">
+        <div class="cat-label">
+          <h3>Blusas & Tops</h3>
+          <p>Estilo casual y formal</p>
+          <div class="cat-count">▶ 62 piezas</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg cat-c3"><span class="cat-emoji">👖</span></div>
+      <div class="cat-overlay">
+        <div class="cat-label">
+          <h3>Pantalones</h3>
+          <p>Comodidad y tendencia</p>
+          <div class="cat-count">▶ 35 piezas</div>
+        </div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg cat-c4"><span class="cat-emoji">👟</span></div>
+      <div class="cat-overlay">
+        <div class="cat-label">
+          <h3>Accesorios</h3>
+          <p>El toque final</p>
+          <div class="cat-count">▶ 91 piezas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="products-section" id="productos">
+  <div class="section-header reveal">
+    <div class="section-tag">Lo más popular</div>
+    <h2 class="section-title">Prendas <span>destacadas</span></h2>
+  </div>
+  <div class="filter-bar reveal">
+    <button class="filter-btn active">Todos</button>
+    <button class="filter-btn">Nuevos</button>
+    <button class="filter-btn">Ofertas</button>
+    <button class="filter-btn">Vestidos</button>
+    <button class="filter-btn">Tops</button>
+    <button class="filter-btn">Pants</button>
+  </div>
+  <div class="products-grid reveal">
+
+    <!-- Producto 1 -->
+    <div class="product-card">
+      <div class="product-img p-bg1">
+        <span>💃</span>
+        <div class="product-badge badge-nuevo">Nuevo</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="addToCart()">❤️</button>
+          <button class="action-btn" onclick="addToCart()">👁️</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Vivid Studio</div>
+        <div class="product-name">Vestido Floral Boho</div>
+        <div class="product-sizes"><span class="size">XS</span><span class="size">S</span><span class="size">M</span><span class="size">L</span></div>
+        <div class="product-footer">
+          <div class="product-price-block">
+            <span class="price-original">$580</span>
+            <span class="price-sale">$349</span>
+          </div>
+          <button class="add-cart-btn" onclick="addToCart()">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 2 -->
+    <div class="product-card">
+      <div class="product-img p-bg2">
+        <span>🧥</span>
+        <div class="product-badge badge-trending">Trending</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="addToCart()">❤️</button>
+          <button class="action-btn" onclick="addToCart()">👁️</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Urban Glow</div>
+        <div class="product-name">Blazer Oversized Lila</div>
+        <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span></div>
+        <div class="product-footer">
+          <div class="product-price-block">
+            <span class="price-original">$990</span>
+            <span class="price-sale">$649</span>
+          </div>
+          <button class="add-cart-btn" onclick="addToCart()">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 3 -->
+    <div class="product-card">
+      <div class="product-img p-bg3">
+        <span>👙</span>
+        <div class="product-badge badge-oferta">-40%</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="addToCart()">❤️</button>
+          <button class="action-btn" onclick="addToCart()">👁️</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Sun Kiss</div>
+        <div class="product-name">Set Verano Aqua</div>
+        <div class="product-sizes"><span class="size">XS</span><span class="size">S</span><span class="size">M</span></div>
+        <div class="product-footer">
+          <div class="product-price-block">
+            <span class="price-original">$450</span>
+            <span class="price-sale">$270</span>
+          </div>
+          <button class="add-cart-btn" onclick="addToCart()">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 4 -->
+    <div class="product-card">
+      <div class="product-img p-bg4">
+        <span>👒</span>
+        <div class="product-badge badge-hot">🔥 Hot</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="addToCart()">❤️</button>
+          <button class="action-btn" onclick="addToCart()">👁️</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Sunny Days</div>
+        <div class="product-name">Coord Amarillo Sol</div>
+        <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span></div>
+        <div class="product-footer">
+          <div class="product-price-block">
+            <span class="price-original">$620</span>
+            <span class="price-sale">$399</span>
+          </div>
+          <button class="add-cart-btn" onclick="addToCart()">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 5 -->
+    <div class="product-card">
+      <div class="product-img p-bg5">
+        <span>🧶</span>
+        <div class="product-badge badge-nuevo">Nuevo</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="addToCart()">❤️</button>
+          <button class="action-btn" onclick="addToCart()">👁️</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Knit & Co</div>
+        <div class="product-name">Suéter Crochet Verde</div>
+        <div class="product-sizes"><span class="size">S</span><span class="size">M</span><span class="size">L</span><span class="size">XL</span></div>
+        <div class="product-footer">
+          <div class="product-price-block">
+            <span class="price-original">$480</span>
+            <span class="price-sale">$320</span>
+          </div>
+          <button class="add-cart-btn" onclick="addToCart()">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 6 -->
+    <div class="product-card">
+      <div class="product-img p-bg6">
+        <span>👚</span>
+        <div class="product-badge badge-oferta">-35%</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="addToCart()">❤️</button>
+          <button class="action-btn" onclick="addToCart()">👁️</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Neon Vibes</div>
+        <div class="product-name">Top Morado Neón</div>
+        <div class="product-sizes"><span class="size">XS</span><span class="size">S</span><span class="size">M</span></div>
+        <div class="product-footer">
+          <div class="product-price-block">
+            <span class="price-original">$280</span>
+            <span class="price-sale">$182</span>
+          </div>
+          <button class="add-cart-btn" onclick="addToCart()">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 7 -->
+    <div class="product-card">
+      <div class="product-img p-bg7">
+        <span>🩴</span>
+        <div class="product-badge badge-trending">Trending</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="addToCart()">❤️</button>
+          <button class="action-btn" onclick="addToCart()">👁️</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Step It Up</div>
+        <div class="product-name">Sandalias Boho Terra</div>
+        <div class="product-sizes"><span class="size">22</span><span class="size">23</span><span class="size">24</span><span class="size">25</span></div>
+        <div class="product-footer">
+          <div class="product-price-block">
+            <span class="price-original">$550</span>
+            <span class="price-sale">$389</span>
+          </div>
+          <button class="add-cart-btn" onclick="addToCart()">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Producto 8 -->
+    <div class="product-card">
+      <div class="product-img p-bg8">
+        <span>🧢</span>
+        <div class="product-badge badge-hot">🔥 Hot</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="addToCart()">❤️</button>
+          <button class="action-btn" onclick="addToCart()">👁️</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Cap Culture</div>
+        <div class="product-name">Gorra Y2K Celeste</div>
+        <div class="product-sizes"><span class="size">Única</span></div>
+        <div class="product-footer">
+          <div class="product-price-block">
+            <span class="price-original">$220</span>
+            <span class="price-sale">$149</span>
+          </div>
+          <button class="add-cart-btn" onclick="addToCart()">+ Carrito</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner reveal">
+  <div class="promo-content">
+    <div class="promo-tag">⚡ Oferta especial · Solo este mes</div>
+    <h2 class="promo-title">50% de<br>descuento<br>en toda la tienda</h2>
+    <p class="promo-desc">Usa el código <strong>VIVID50</strong> al finalizar tu compra.<br>¡No dejes pasar esta oportunidad!</p>
+    <a href="#productos" class="btn-primary">Aprovechar oferta →</a>
+  </div>
+  <div class="promo-visual">🛍️</div>
+</div>
+
+<!-- LOOKBOOK -->
+<section class="lookbook" id="lookbook">
+  <div class="section-header reveal">
+    <div class="section-tag">Inspiración de moda</div>
+    <h2 class="section-title">Lookbook <span>Primavera</span></h2>
+  </div>
+  <div class="color-swatches reveal">
+    <div class="swatch s1 active"></div>
+    <div class="swatch s2"></div>
+    <div class="swatch s3"></div>
+    <div class="swatch s4"></div>
+    <div class="swatch s5"></div>
+    <div class="swatch s6"></div>
+    <div class="swatch s7"></div>
+    <div class="swatch s8"></div>
+  </div>
+  <div class="lookbook-grid reveal">
+    <div class="look-item big look-1">
+      💜
+      <div class="look-tag"><strong>Look Nocturno</strong>Fiesta & glamour — desde $499</div>
+    </div>
+    <div class="look-item look-2">
+      👖
+      <div class="look-tag"><strong>Casual Chic</strong>Desde $249</div>
+    </div>
+    <div class="look-item look-3">
+      💄
+      <div class="look-tag"><strong>Date Night</strong>Desde $389</div>
+    </div>
+    <div class="look-item look-4">
+      🌿
+      <div class="look-tag"><strong>Natural Vibes</strong>Desde $299</div>
+    </div>
+    <div class="look-item look-5">
+      🌻
+      <div class="look-tag"><strong>Golden Hour</strong>Desde $329</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonials" id="nosotros">
+  <div class="section-header reveal">
+    <div class="section-tag">Lo que dicen nuestras clientas</div>
+    <h2 class="section-title">Amadas por miles</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"La calidad superó todas mis expectativas. El vestido floral llegó en 2 días y el material es increíble. ¡Ya hice mi segundo pedido!"</p>
+      <div class="review-author">
+        <div class="review-avatar av1">👩</div>
+        <div>
+          <div class="review-name">Sofía Martínez</div>
+          <div class="review-meta">Cliente verificada · Guadalajara</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Precios increíbles para la calidad que ofrecen. El blazer lila es exactamente como en las fotos, queda perfecto. 100% recomendada."</p>
+      <div class="review-author">
+        <div class="review-avatar av2">👩‍🦱</div>
+        <div>
+          <div class="review-name">Valentina López</div>
+          <div class="review-meta">Cliente verificada · CDMX</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Uso el código VIVID50 siempre que puedo 😍 Llevo 3 compras y nunca me han fallado. El servicio al cliente es excepcional."</p>
+      <div class="review-author">
+        <div class="review-avatar av3">👩‍🦰</div>
+        <div>
+          <div class="review-name">Isabella Torres</div>
+          <div class="review-meta">Cliente verificada · Monterrey</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner reveal">
+    <div class="newsletter-emoji">💌</div>
+    <h2>Únete a la comunidad <span style="color:var(--morado)">VIVID</span></h2>
+    <p>Sé la primera en enterarte de nuevas colecciones, descuentos exclusivos y tendencias de moda.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="tu@correo.com" class="newsletter-input">
+      <button class="newsletter-btn">¡Me apunto!</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">VIVID</div>
+      <p>Moda que te define. Calidad premium, precios accesibles, envíos rápidos a toda la República Mexicana.</p>
+      <div style="margin-top:20px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FF3F8E,#7B2FFF);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(255,63,142,.4);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          </div>
+          <div>
+            <div style="color:rgba(255,255,255,.5);font-size:.75rem;margin-bottom:2px;">Encuéntranos aquí</div>
+            <div style="color:rgba(255,255,255,.85);font-size:.88rem;font-weight:500;">19°49'51.9"N 98°02'05.1"W</div>
+          </div>
+        </div>
+        <a href="https://maps.app.goo.gl/qF9pGgBtmUigSHTq6" target="_blank"
+           style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:white;text-decoration:none;padding:10px 18px;border-radius:100px;font-size:.85rem;font-weight:600;transition:all .2s;width:fit-content;"
+           onmouseover="this.style.background='#FF3F8E';this.style.borderColor='#FF3F8E';this.style.boxShadow='0 6px 20px rgba(255,63,142,.4)'"
+           onmouseout="this.style.background='rgba(255,255,255,.1)';this.style.borderColor='rgba(255,255,255,.2)';this.style.boxShadow='none'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          Abrir en Google Maps &#8599;
+        </a>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:6px;">
+          <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(37,211,102,.4);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <div>
+            <div style="color:rgba(255,255,255,.5);font-size:.75rem;margin-bottom:2px;">Escríbenos por WhatsApp</div>
+            <div style="color:rgba(255,255,255,.85);font-size:.88rem;font-weight:500;">797 114 5594</div>
+          </div>
+        </div>
+        <a href="https://wa.me/527971145594" target="_blank"
+           style="display:inline-flex;align-items:center;gap:8px;background:rgba(37,211,102,.15);border:1.5px solid rgba(37,211,102,.4);color:#25D366;text-decoration:none;padding:10px 18px;border-radius:100px;font-size:.85rem;font-weight:600;transition:all .2s;width:fit-content;"
+           onmouseover="this.style.background='#25D366';this.style.color='white';this.style.boxShadow='0 6px 20px rgba(37,211,102,.4)'"
+           onmouseout="this.style.background='rgba(37,211,102,.15)';this.style.color='#25D366';this.style.boxShadow='none'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar mensaje &#8599;
+        </a>
+      </div>
+      <div class="footer-social">
+        <div class="social-btn">📸</div>
+        <div class="social-btn">🐦</div>
+        <div class="social-btn">▶️</div>
+        <div class="social-btn">💬</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Tienda</h4>
+      <ul>
+        <li><a href="#">Novedades</a></li>
+        <li><a href="#">Vestidos</a></li>
+        <li><a href="#">Tops & Blusas</a></li>
+        <li><a href="#">Pantalones</a></li>
+        <li><a href="#">Accesorios</a></li>
+        <li><a href="#">Outlet</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ayuda</h4>
+      <ul>
+        <li><a href="#">Guía de tallas</a></li>
+        <li><a href="#">Envíos y entregas</a></li>
+        <li><a href="#">Devoluciones</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Sobre nosotros</a></li>
+        <li><a href="#">Trabaja con nosotros</a></li>
+        <li><a href="#">Sostenibilidad</a></li>
+        <li><a href="#">Blog de moda</a></li>
+        <li><a href="#">Prensa</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 VIVID Moda · Todos los derechos reservados</span>
+    <div class="payment-icons">
+      <span title="Visa">💳</span>
+      <span title="Mastercard">🏧</span>
+      <span title="PayPal">📱</span>
+      <span title="OXXO">🏪</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Cursor personalizado */
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 9 + 'px';
+    cursor.style.top = my - 9 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * .15;
+    ry += (my - ry) * .15;
+    ring.style.left = rx - 20 + 'px';
+    ring.style.top = ry - 20 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .product-card, .cat-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; cursor.style.background = 'var(--morado)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; cursor.style.background = 'var(--rosa)'; });
+  });
+
+  /* Carrito */
+  let count = 0;
+  const cartCount = document.getElementById('cartCount');
+  const cartPopup = document.getElementById('cartPopup');
+  let popupTimer;
+
+  function addToCart() {
+    count++;
+    cartCount.textContent = count;
+    clearTimeout(popupTimer);
+    cartPopup.classList.add('show');
+    popupTimer = setTimeout(() => cartPopup.classList.remove('show'), 2800);
+  }
+
+  /* Filtros */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  /* Swatches lookbook */
+  document.querySelectorAll('.swatch').forEach(sw => {
+    sw.addEventListener('click', function() {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  /* Scroll reveal */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* Navbar shrink on scroll */
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.padding = '12px 60px';
+      nav.style.boxShadow = '0 4px 20px rgba(0,0,0,.08)';
+    } else {
+      nav.style.padding = '18px 60px';
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+</body>
+</html>
